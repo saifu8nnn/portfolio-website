@@ -162,11 +162,20 @@
   .duality p{ color:var(--text-dim); font-size:14.5px; margin:0; }
 
   /* ---- skills ---- */
-  .skills-grid{
-    display:grid; grid-template-columns:repeat(3, 1fr);
-    gap:1px; background:var(--border);
-    border:1px solid var(--border); border-radius:12px; overflow:hidden;
-  }
+  .skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Add this to force the last row to span if there are only 5 items */
+.skill-cell:nth-child(5):last-child {
+  grid-column: span 2;
+}
   @media (max-width:900px){
     .skills-grid{ grid-template-columns:repeat(2, 1fr); }
   }
